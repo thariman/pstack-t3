@@ -30,7 +30,7 @@ Goal: keep `t3-mode` matched to the newest pstack, so every machine can take pst
 
 5. In the worktree, update `t3-mode` only where pstack changed something it maps.
    - `skills/t3-mode/harness-t3.md` for Cursor names, files, and rules about briefs, subagents, or models.
-   - `skills/t3-mode/profiles/*.md` for added, removed, or renamed roles. Keep the user's choices: code on Codex latest Sol with `ultrafast`, Sol as a panel seat, Grok as the one-way door seat. When pstack changes a default model, apply it only to the seats that already follow pstack's default for that role.
+   - `skills/t3-mode/profiles/*.md` for added, removed, or renamed roles. Keep the user's choices: code on Codex Astra 6.3 (`gpt-6.3-astra`) with `priority`, Astra 6.3 as a panel seat, Grok as the one-way door seat. When pstack changes a default model, apply it only to the seats that already follow pstack's default for that role.
    - `README.md`, in the same commit as each change. Update the example version lines and the Sources line ("checked against <version>, commit <sha>") to the new pstack, every section that describes what you changed, the Files table for any file you add or remove, and "What is proven" when this run proved something new. `test-install.sh` fails when the version lines or the Files table drift.
    - Write prose per pstack's `unslop` skill. Make no change pstack did not cause.
 
@@ -42,7 +42,7 @@ Goal: keep `t3-mode` matched to the newest pstack, so every machine can take pst
 
    Commit with a message that names the pstack version, push with `git push -u origin pstack-<version>`, and open a pull request with `gh pr create`. Its body opens with `## Why`, then lists each pstack change and the `t3-mode` change it caused, and each pstack change you judged needs nothing, with the reason.
 
-7. Get a second opinion. Start one `delegate_task` with `role: "review"`, Codex latest Sol, `reasoningEffort: high`, `serviceTier: "ultrafast"`. Its brief opens `Review only. Do not edit, commit, push, comment on PRs, or start subagents.` and gives the pull request URL, the worktree path, the upstream diff range, and this goal. Fix each finding you agree with, rerun step 6's checks, and push. Add a `## Review` section to the pull request body that lists each finding with what you fixed, and each one you reject with the reason. Edit the body with `gh api -X PATCH repos/thariman/pstack-t3/pulls/<number> -F body=@<file>`, because `gh pr edit` fails on the Projects (classic) deprecation.
+7. Get a second opinion. Start one `delegate_task` with `role: "review"`, Codex `gpt-6.3-astra`, `reasoningEffort: high`, `serviceTier: "priority"`. Its brief opens `Review only. Do not edit, commit, push, comment on PRs, or start subagents.` and gives the pull request URL, the worktree path, the upstream diff range, and this goal. Fix each finding you agree with, rerun step 6's checks, and push. Add a `## Review` section to the pull request body that lists each finding with what you fixed, and each one you reject with the reason. Edit the body with `gh api -X PATCH repos/thariman/pstack-t3/pulls/<number> -F body=@<file>`, because `gh pr edit` fails on the Projects (classic) deprecation.
 
 8. Send the result to Telegram. Feed it on stdin, never as an argument.
 

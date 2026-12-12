@@ -88,8 +88,8 @@ A profile sets the model, effort, and speed for every pstack role. `t3-mode` rea
 
 | Profile | For |
 | --- | --- |
-| `default` | Code on Codex Sol, judgment on Opus 5.5, panels of Fable 5.2, Opus 5.5, Gemini 4 Neon, and Sol, and Grok 4.7 added for decisions that are hard to reverse. |
-| `budget` | Lower effort, two-seat panels of Opus and Sol, no Fable, Gemini, or Grok. |
+| `default` | Code on Codex Astra 6.3, judgment on Opus 5.5, panels of Fable 5.2, Opus 5.5, Gemini 4 Neon, and Astra 6.3, and Grok 4.7 added for decisions that are hard to reverse. |
+| `budget` | Lower effort, two-seat panels of Opus and Astra 6.3, no Fable, Gemini, or Grok. |
 | `deep` | `xhigh` everywhere, Fable 5.2 for judgment, and Gemini and Grok on every panel. |
 | `claude-only` | Every child on Claude. Arena has no cross-vendor judge. |
 
@@ -106,13 +106,13 @@ To make your own, copy a profile into `~/.config/pstack-t3/profiles/` and edit i
 
 ```text
 # <role>: <provider>/<model> <effort> <speed>, commas between panel seats, `none` to drop
-bug-fix: codex/latest-sol xhigh ultrafast
-arena runners: claudeAgent/claude-opus-5-5 high fast, codex/latest-sol high ultrafast
+bug-fix: codex/gpt-6.3-astra xhigh priority
+arena runners: claudeAgent/claude-opus-5-5 high fast, codex/gpt-6.3-astra high priority
 ```
 
-Providers are `claudeAgent`, `codex`, `grok`, and `antigravity` for Gemini. A model is any id `orchestrator_capabilities` lists, or `latest-sol`. Effort is `low` through `max`. Speed is `standard`, `fast` (Claude only), or `ultrafast` (Codex Sol and Astra only).
+Providers are `claudeAgent`, `codex`, `grok`, and `antigravity` for Gemini. A model is any id `orchestrator_capabilities` lists, or `latest-sol` for the newest Sol. Effort is `low` through `max`. Speed is `standard`, `fast` (Claude only), `ultrafast` (Codex models that list it, such as Sol and Astra 6.2), or `priority` (Codex, such as Astra 6.3).
 
-Profiles name providers a machine may not have. At run time `t3-mode` asks T3 which providers can run, and moves each seat on a missing provider to the first available one in the order Codex Sol, Opus 5.5, Gemini 4 Neon, Grok 4.7. A panel replaces a missing seat with a provider it does not have yet, and drops a seat only when nothing on the machine can run it. Each move is printed, as in `Seat moved: arena runners, grok/grok-4.7 is not available here, using antigravity/gemini-4-neon high standard.` So one profile works on every machine.
+Profiles name providers a machine may not have. At run time `t3-mode` asks T3 which providers can run, and moves each seat on a missing provider to the first available one in the order Codex Astra 6.3, Opus 5.5, Gemini 4 Neon, Grok 4.7. A panel replaces a missing seat with a provider it does not have yet, and drops a seat only when nothing on the machine can run it. Each move is printed, as in `Seat moved: arena runners, grok/grok-4.7 is not available here, using antigravity/gemini-4-neon high standard.` So one profile works on every machine.
 
 `t3-mode` ignores pstack's own `/setup-pstack` file, `~/.claude/rules/pstack-models.md`. Change models with a profile instead.
 
@@ -218,7 +218,7 @@ A T3 scheduled task, "pstack-t3 daily upstream check", runs [`upstream-job.md`](
 
 1. updates `t3-mode` on a branch in a separate worktree, so the live skill on that machine never changes mid-run
 2. updates this README for every change, runs the checks, records the new pstack, and opens a pull request
-3. asks a Codex Sol reviewer for a second opinion and fixes what it finds
+3. asks a Codex Astra 6.3 reviewer for a second opinion and fixes what it finds
 4. sends the pull request link to Telegram
 
 It never merges. Every machine keeps its current pstack until you merge and rerun the installer.
