@@ -208,22 +208,23 @@ HOME=$(mktemp -d "$tmp/home-p.XXXXXX")
 "$src/profile.sh" use budget > /dev/null
 [ "$(readlink "$HOME/.config/pstack-t3/active.md")" = "$src/skills/t3-mode/profiles/budget.md" ]
 "$src/profile.sh"  > "$tmp/prof"; grep -q '^\* budget ' "$tmp/prof"
-"$src/profile.sh" show > "$tmp/prof"; grep -q '^swarm workers  *codex/latest-sol low ultrafast$' "$tmp/prof"
-"$src/profile.sh" show default > "$tmp/prof"; grep -q '^swarm workers  *codex/latest-sol medium ultrafast$' "$tmp/prof"
+"$src/profile.sh" show > "$tmp/prof"; grep -q '^swarm workers  *codex/gpt-6.3-astra low priority$' "$tmp/prof"
+"$src/profile.sh" show default > "$tmp/prof"; grep -q '^swarm workers  *codex/gpt-6.3-astra medium priority$' "$tmp/prof"
 rm "$HOME/.config/pstack-t3/active.md"; printf 'hillclimb: codex/latest-sol low ultrafast\n' > "$HOME/.config/pstack-t3/active.md"
 "$src/profile.sh" show > "$tmp/prof"; grep -q '^hillclimb  *codex/latest-sol low ultrafast$' "$tmp/prof"
 "$src/profile.sh" use budget > /dev/null
 mkdir -p "$HOME/.config/pstack-t3/profiles"
 printf 'bug-fix: codex/latest-sol high fast\n' > "$HOME/.config/pstack-t3/profiles/mine.md"
 "$src/profile.sh" show mine > "$tmp/prof"; grep -q '^bug-fix  *codex/latest-sol high fast$' "$tmp/prof"
-"$src/profile.sh" show mine > "$tmp/prof"; grep -q '^hillclimb  *codex/latest-sol high ultrafast$' "$tmp/prof"
+"$src/profile.sh" show mine > "$tmp/prof"; grep -q '^hillclimb  *codex/gpt-6.3-astra high priority$' "$tmp/prof"
 if "$src/profile.sh" use mine > "$tmp/lint" 2>&1; then exit 1; fi
 grep -q 'fast is Claude only' "$tmp/lint"
 : > "$HOME/.config/pstack-t3/profiles/empty.md"
-"$src/profile.sh" show empty > "$tmp/prof"; grep -q '^hillclimb  *codex/latest-sol high ultrafast$' "$tmp/prof"
+"$src/profile.sh" show empty > "$tmp/prof"; grep -q '^hillclimb  *codex/gpt-6.3-astra high priority$' "$tmp/prof"
 grep -q 'fast is Claude only' "$tmp/lint"
-printf 'nope: none\nbug-fix: grok/grok-4.7 mega standard\n' > "$HOME/.config/pstack-t3/profiles/mine.md"
+printf 'nope: none\nbug-fix: grok/grok-4.7 mega standard\nhillclimb: claudeAgent/claude-opus-5-5 high priority\n' > "$HOME/.config/pstack-t3/profiles/mine.md"
 if "$src/profile.sh" check > "$tmp/lint" 2>&1; then exit 1; fi
 grep -q 'unknown role "nope"' "$tmp/lint"
 grep -q 'unknown effort "mega"' "$tmp/lint"
+grep -q 'priority is Codex only' "$tmp/lint"
 printf '\nPASS: cases a-j, harness detection including the Antigravity bundled with T3, Antigravity skills.json, no takeover by a failing pstack, pstack gate for Claude and Codex, review notice, backup contents, clone/pull, Grok inheritance, t3-mode preservation, unknown upstream, self-update restart, profiles, empty and default profiles\n'

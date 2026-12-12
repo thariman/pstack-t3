@@ -45,8 +45,8 @@ lint() {
         if (pm[1] !~ /^(claudeAgent|codex|grok|antigravity)$/) print file ":" NR ": unknown provider \"" pm[1] "\""
         if (!(t[2] in effort)) print file ":" NR ": unknown effort \"" t[2] "\""
         if (t[3] == "fast" && pm[1] != "claudeAgent") print file ":" NR ": fast is Claude only"
-        else if (t[3] == "ultrafast" && pm[1] != "codex") print file ":" NR ": ultrafast is Codex only"
-        else if (t[3] !~ /^(standard|fast|ultrafast)$/) print file ":" NR ": unknown speed \"" t[3] "\""
+        else if (t[3] ~ /^(ultrafast|priority)$/ && pm[1] != "codex") print file ":" NR ": " t[3] " is Codex only"
+        else if (t[3] !~ /^(standard|fast|ultrafast|priority)$/) print file ":" NR ": unknown speed \"" t[3] "\""
       }
     }' "$1"
 }
